@@ -1,0 +1,24 @@
+src/auth/auth.controller.ts(22,9): error TS2393: Duplicate function implementation.
+src/auth/auth.controller.ts(29,81): error TS1272: A type referenced in a decorated signature must be imported with 'import type' or a namespace import when 'isolatedModules' and 'emitDecoratorMetadata' are enabled.
+src/auth/auth.controller.ts(53,75): error TS1272: A type referenced in a decorated signature must be imported with 'import type' or a namespace import when 'isolatedModules' and 'emitDecoratorMetadata' are enabled.
+src/auth/auth.controller.ts(62,82): error TS1272: A type referenced in a decorated signature must be imported with 'import type' or a namespace import when 'isolatedModules' and 'emitDecoratorMetadata' are enabled.
+src/auth/auth.controller.ts(101,9): error TS2393: Duplicate function implementation.
+src/auth/auth.controller.ts(101,35): error TS1272: A type referenced in a decorated signature must be imported with 'import type' or a namespace import when 'isolatedModules' and 'emitDecoratorMetadata' are enabled.
+src/auth/auth.controller.ts(135,43): error TS1272: A type referenced in a decorated signature must be imported with 'import type' or a namespace import when 'isolatedModules' and 'emitDecoratorMetadata' are enabled.
+src/auth/auth.service.ts(11,10): error TS2305: Module '"otplib"' has no exported member 'authenticator'.
+src/auth/strategies/jwt-refresh.strategy.ts(10,11): error TS2345: Argument of type '[{ jwtFromRequest: JwtFromRequestFunction<Request<ParamsDictionary, any, any, ParsedQs, Record<string, any>>>; ignoreExpiration: false; secretOrKey: string | undefined; passReqToCallback: true; }]' is not assignable to parameter of type '[opt: StrategyOptionsWithRequest] | [opt: StrategyOptionsWithoutRequest]'.
+  Type '{ jwtFromRequest: JwtFromRequestFunction<Request<ParamsDictionary, any, any, QueryString.ParsedQs, Record<string, any>>>; ignoreExpiration: false; secretOrKey: string | undefined; passReqToCallback: true; }' is not assignable to type 'StrategyOptionsWithoutRequest'.
+    Types of property 'passReqToCallback' are incompatible.
+      Type 'true' is not assignable to type 'false'.
+src/auth/strategies/jwt.strategy.ts(9,11): error TS2345: Argument of type '[{ jwtFromRequest: JwtFromRequestFunction<any>; ignoreExpiration: false; secretOrKey: string | undefined; }]' is not assignable to parameter of type '[opt: StrategyOptionsWithRequest] | [opt: StrategyOptionsWithoutRequest]'.
+  Type '[{ jwtFromRequest: JwtFromRequestFunction<any>; ignoreExpiration: false; secretOrKey: string | undefined; }]' is not assignable to type '[opt: StrategyOptionsWithoutRequest]'.
+    Type '{ jwtFromRequest: JwtFromRequestFunction<any>; ignoreExpiration: false; secretOrKey: string | undefined; }' is not assignable to type 'StrategyOptionsWithoutRequest'.
+      Type '{ jwtFromRequest: JwtFromRequestFunction<any>; ignoreExpiration: false; secretOrKey: string | undefined; }' is not assignable to type 'Omit<WithSecretOrKey, "secretOrKeyProvider"> & { passReqToCallback?: false | undefined; }'.
+        Type '{ jwtFromRequest: JwtFromRequestFunction<any>; ignoreExpiration: false; secretOrKey: string | undefined; }' is not assignable to type 'Omit<WithSecretOrKey, "secretOrKeyProvider">'.
+          Types of property 'secretOrKey' are incompatible.
+            Type 'string | undefined' is not assignable to type 'string | Buffer<ArrayBufferLike>'.
+              Type 'undefined' is not assignable to type 'string | Buffer<ArrayBufferLike>'.
+src/main.ts(23,11): error TS2349: This expression is not callable.
+  Type 'typeof cookieParser' has no call signatures.
+src/users/users.service.ts(44,49): error TS2322: Type 'string | null' is not assignable to type '(() => string) | _QueryDeepPartialEntity<string | undefined>'.
+  Type 'null' is not assignable to type '(() => string) | _QueryDeepPartialEntity<string | undefined>'.
