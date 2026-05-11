@@ -5,6 +5,12 @@ export class User {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  @Column({ type: 'varchar', nullable: true })
+  firstName?: string;
+
+  @Column({ type: 'varchar', nullable: true })
+  lastName?: string;
+
   @Column({ unique: true })
   email: string;
 

@@ -3,7 +3,7 @@ version: '3.8'
 services:
   app:
     build:
-      context: .
+      context: ./backend
       dockerfile: Dockerfile
     container_name: auth-app
     restart: always
@@ -16,7 +16,7 @@ services:
       - DB_HOST=db
       - REDIS_HOST=redis
     env_file:
-      - .env
+      - backend/.env
 
   db:
     image: postgres:15-alpine
@@ -39,6 +39,18 @@ services:
       - '6379:6379'
     volumes:
       - redisdata:/data
+
+  frontend:
+    image: node:20-alpine
+    container_name: auth-frontend
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - '5173:5173'
+    command: sh -c "npm install && npm run dev -- --host"
+    depends_on:
+      - app
 
 volumes:
   pgdata:

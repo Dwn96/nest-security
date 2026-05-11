@@ -1,8 +1,15 @@
-# Secure Auth NestJS Microservice
+# Secure Auth Monorepo
 
-A secure, production-ready authentication microservice built with NestJS, TypeORM (PostgreSQL), and Redis.
+A full-stack application featuring a secure, production-ready authentication microservice built with NestJS and a dynamic React frontend powered by Vite.
 
-## Features
+## Architecture
+
+This monorepo consists of two main applications:
+
+- **Backend (`/backend`)**: NestJS, TypeORM (PostgreSQL), and Redis.
+- **Frontend (`/frontend`)**: React, TypeScript, Vite.
+
+### Backend Features
 
 - **Robust Architecture**: Built on NestJS, backed by PostgreSQL via TypeORM, and utilizing Redis for caching and rate limiting.
 - **Secure Authentication Flow**: 
@@ -22,6 +29,13 @@ A secure, production-ready authentication microservice built with NestJS, TypeOR
   - **Data Sanitization**: Global `ValidationPipe` strictly validating and stripping unexpected DTO properties.
   - **Strict CORS**: Configured to restrict origins and support credentials.
 
+### Frontend Features
+
+- **Modern Stack**: React 18 with TypeScript and Vite for fast builds and HMR.
+- **Authentication State**: Handles JWT token management, refresh token rotation, and CSRF cookie synchronization seamlessly.
+- **Protected Routes**: Secure access to authenticated areas like user profiles.
+- **2FA Integration**: Multi-step login UI for enabling and using two-factor authentication.
+
 ## Prerequisites
 
 - [Docker](https://www.docker.com/) and `docker-compose`
@@ -32,46 +46,50 @@ A secure, production-ready authentication microservice built with NestJS, TypeOR
 
 ### 1. Environment Configuration
 
-Copy the `.env.example` file to `.env`:
+Copy the `.env.example` file to `.env` inside the `backend` directory:
 
 ```bash
+cd backend
 cp .env.example .env
 ```
 
-Update the `.env` file with your specific secrets. For local development, you can generate random secrets for the JWTs and configure Ethereal Email credentials for testing email flows.
+Update the `backend/.env` file with your specific secrets. For local development, you can generate random secrets for the JWTs and configure Ethereal Email credentials for testing email flows.
 
 ### 2. Running the Application via Docker (Recommended)
 
-To start the infrastructure (PostgreSQL, Redis) and the NestJS application in one go, simply run:
+To start the infrastructure (PostgreSQL, Redis), the backend API, and the frontend in one go, simply run from the project root:
 
 ```bash
 docker-compose up -d --build
 ```
 
-The API will be available at `http://localhost:3000`.
+- **Frontend**: Available at `http://localhost:5173`
+- **Backend API**: Available at `http://localhost:3000`
 
 ### 3. Running Locally (Alternative)
 
-If you prefer to run the app directly on your host machine while using Docker for the database and Redis:
+If you prefer to run the apps directly on your host machine while using Docker for the database and Redis:
 
-1. Start infrastructure:
+1. Start infrastructure from the root:
    ```bash
    docker-compose up -d db redis
    ```
-2. Install dependencies:
+
+2. Start the Backend:
    ```bash
+   cd backend
    npm install
-   ```
-3. Run the app:
-   ```bash
-   # development
-   npm run start
-   
-   # watch mode
    npm run start:dev
    ```
 
-## API Endpoints Overview
+3. Start the Frontend:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+## Backend API Endpoints Overview
 
 All endpoints are prefixed with `/auth`. State-changing requests (POST/PUT/PATCH/DELETE) require the `X-CSRF-Token` header, which must match the `csrf-token` cookie issued by the server.
 

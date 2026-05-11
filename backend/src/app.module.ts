@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { MailModule } from './mail/mail.module';
+import { ItemsModule } from './items/items.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
@@ -38,6 +39,7 @@ import { CsrfMiddleware } from './common/middleware/csrf.middleware';
     UsersModule,
     AuthModule,
     MailModule,
+    ItemsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

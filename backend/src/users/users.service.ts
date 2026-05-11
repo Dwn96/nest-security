@@ -63,4 +63,12 @@ export class UsersService {
   async updatePassword(userId: string, passwordHash: string) {
     return this.usersRepository.update(userId, { passwordHash });
   }
+
+  async updateProfile(userId: string, updateData: { firstName?: string; lastName?: string }) {
+    await this.usersRepository.update(userId, {
+      firstName: updateData.firstName,
+      lastName: updateData.lastName,
+    });
+    return this.findById(userId);
+  }
 }
